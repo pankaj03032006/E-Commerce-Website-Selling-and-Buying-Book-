@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ book.title }} | Shopcart</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f5f7fa;
+            font-family: 'Inter', sans-serif;
+            color: #1e2a32;
+        }
+
+        .book-detail-container {
+            max-width: 1280px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .breadcrumb {
+            margin-bottom: 1.5rem;
+            font-size: 0.8rem;
+            color: #5b6e7c;
+        }
+
+        .breadcrumb a {
+            color: #0a3d2e;
+            text-decoration: none;
+        }
+
+        .product-main {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .image-card {
+            flex: 1;
+            min-width: 280px;
+            background: #ffffff;
+            border-radius: 28px;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08);
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .book-image {
+            max-width: 100%;
+            height: auto;
+            max-height: 380px;
+            object-fit: contain;
+            border-radius: 20px;
+        }
+
+        .image-badges {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            display: flex;
+            gap: 8px;
+        }
+
+        .image-badge {
+            background: rgba(10, 61, 46, 0.9);
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+        }
+
+        .details-card {
+            flex: 1.5;
+            min-width: 300px;
+            background: #ffffff;
+            border-radius: 28px;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08);
+            padding: 2rem;
+        }
+
+        .book-title {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #1e2a32;
+            margin-bottom: 0.5rem;
+        }
+
+        .rating-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 1rem 0;
+            flex-wrap: wrap;
+        }
+
+        .stars {
+            color: #fbbf24;
+            font-size: 1rem;
+        }
+
+        .rating-value {
+            background: #0a3d2e;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .review-count {
+            color: #5b6e7c;
+            font-size: 0.85rem;
+        }
+
+        .price-section {
+            background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+            padding: 1.2rem;
+            border-radius: 20px;
+            margin: 1.2rem 0;
+        }
+
+        .current-price {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #0a3d2e;
+        }
+
+        .current-price small {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #5b6e7c;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 1.2rem 0;
+        }
+
+        .info-item {
+            background: #f8fafc;
+            padding: 10px 12px;
+            border-radius: 16px;
+        }
+
+        .info-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: #5b6e7c;
+        }
+
+        .info-value {
+            font-weight: 600;
+            color: #1e2a32;
+            margin-top: 4px;
+            font-size: 0.9rem;
+        }
+
+        .stock-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 6px 12px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin: 1rem 0;
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin: 1.5rem 0;
+        }
+
+        .btn-cart, .btn-buy {
+            flex: 1;
+            padding: 14px 24px;
+            border-radius: 48px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            border: none;
+        }
+
+        .btn-cart {
+            background: linear-gradient(95deg, #ff9f00, #ff8800);
+            color: white;
+        }
+
+        .btn-cart:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 159, 0, 0.35);
+        }
+
+        .btn-buy {
+            background: linear-gradient(95deg, #fb641b, #f4501b);
+            color: white;
+        }
+
+        .btn-buy:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(251, 100, 27, 0.35);
+        }
+
+        .delivery-info {
+            background: #fefce8;
+            border-radius: 16px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+
+        .delivery-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 0;
+            border-bottom: 1px solid #fde68a;
+        }
+
+        .delivery-row:last-child {
+            border-bottom: none;
+        }
+
+        .description-section {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 2rem;
+            margin-top: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .description-section h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #0a3d2e;
+        }
+
+        .toast-notification {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #0a3d2e;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 12px;
+            display: none;
+            align-items: center;
+            gap: 10px;
+            z-index: 1000;
+            animation: slideInRight 0.3s ease;
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .loading-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #0a3d2e;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            color: white;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .book-detail-container {
+                padding: 0 1rem;
+            }
+            .book-title {
+                font-size: 1.5rem;
+            }
+            .current-price {
+                font-size: 2rem;
+            }
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="book-detail-container">
+    <div class="breadcrumb">
+        <a href="{% url 'home' %}"><i class="fas fa-home"></i> Home</a> / 
+        <span>{{ book.title|truncatechars:50 }}</span>
+    </div>
+
+    <div class="product-main">
+        <div class="image-card">
+            <div class="image-badges">
+                <span class="image-badge"><i class="fas fa-certificate"></i> Best Seller</span>
+            </div>
+            
+            {% if book.image and book.image.url %}
+                <img src="{{ book.image.url }}" alt="{{ book.title }}" class="book-image">
+            {% else %}
+                <div style="min-height: 280px; display: flex; align-items: center; justify-content: center; background: #f9fafb; border-radius: 24px;">
+                    <i class="fas fa-book-open" style="font-size: 5rem; color: #cbd5e1;"></i>
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="details-card">
+            <h1 class="book-title">{{ book.title }}</h1>
+            
+            <div class="rating-section">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                </div>
+                <span class="rating-value">4.5</span>
+                <span class="review-count"><i class="fas fa-comments"></i> 124 reviews</span>
+            </div>
+
+            <div class="price-section">
+                <div>
+                    <span class="current-price">₹{{ book.price }}</span>
+                    <small>incl. taxes</small>
+                </div>
+            </div>
+
+            <div class="stock-status">
+                <i class="fas fa-check-circle"></i> In Stock
+            </div>
+
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-label">Author</div>
+                    <div class="info-value">{{ book.author }}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Seller</div>
+                    <div class="info-value">{{ book.seller_name|default:"BookHive Store" }}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Category</div>
+                    <div class="info-value">{{ book.category|default:"Literature" }}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Language</div>
+                    <div class="info-value">{{ book.language|default:"English" }}</div>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn-cart" onclick="addToCart({{ book.id }}, this)">
+                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+                <button class="btn-buy" onclick="buyNow({{ book.id }})">
+                    <i class="fas fa-bolt"></i> Buy Now
+                </button>
+            </div>
+
+            <div class="delivery-info">
+                <div class="delivery-row">
+                    <i class="fas fa-truck-fast"></i>
+                    <span><strong>Free Delivery</strong> by 5-7 days</span>
+                </div>
+                <div class="delivery-row">
+                    <i class="fas fa-rotate-left"></i>
+                    <span><strong>7-day return policy</strong></span>
+                </div>
+                <div class="delivery-row">
+                    <i class="fas fa-shield-alt"></i>
+                    <span><strong>Secure transaction</strong></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="description-section">
+        <h3><i class="fas fa-file-alt"></i> Product Description</h3>
+        {% if book.description %}
+            <p>{{ book.description|linebreaksbr }}</p>
+        {% else %}
+            <p>No description available.</p>
+        {% endif %}
+    </div>
+</div>
+
+<div id="toast" class="toast-notification">
+    <i class="fas fa-check-circle"></i>
+    <span id="toastMessage">Item added to cart!</span>
+</div>
+
+<div id="loadingOverlay" class="loading-overlay">
+    <div class="loading-spinner"></div>
+    <div class="loading-text">Redirecting to checkout...</div>
+</div>
+
+<script>
+    function showToast(message, isError = false) {
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toastMessage');
+        toastMessage.textContent = message;
+        toast.style.backgroundColor = isError ? '#c62828' : '#0a3d2e';
+        toast.style.display = 'flex';
+        setTimeout(() => {
+            toast.style.display = 'none';
+        }, 3000);
+    }
+
+    function showLoading() {
+        document.getElementById('loadingOverlay').style.display = 'flex';
+    }
+
+    function getCSRFToken() {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                if (cookie.substring(0, 10) === 'csrftoken=') {
+                    cookieValue = decodeURIComponent(cookie.substring(10));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+
+    function addToCart(bookId, button) {
+        button.disabled = true;
+        const originalText = button.innerHTML;
+        button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Adding...';
+        
+        fetch(`/add-to-cart/${bookId}/`, {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': getCSRFToken(),
+                'Content-Type': 'application/json',
+                'X-Requested-With': 'XMLHttpRequest'
+            },
+            body: JSON.stringify({})
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                showToast(data.message || 'Item added to cart!');
+                if (data.cart_count) {
+                    const cartBadge = document.getElementById('cartCount');
+                    if (cartBadge) {
+                        cartBadge.textContent = data.cart_count;
+                        cartBadge.style.display = 'inline-block';
+                    }
+                }
+            } else {
+                showToast(data.error || 'Error adding to cart', true);
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            showToast('Error adding to cart', true);
+        })
+        .finally(() => {
+            button.disabled = false;
+            button.innerHTML = originalText;
+        });
+    }
+
+    function buyNow(bookId) {
+        console.log('Buy Now clicked for book:', bookId);
+        showLoading();
+        
+        // Correct URL with orders prefix - matches your URL pattern
+        window.location.href = `/orders/place-order/${bookId}/`;
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,349 @@
+{% extends 'books/base.html' %}
+
+{% block content %}
+<style>
+    .seller-login-container {
+        min-height: calc(100vh - 200px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 20px;
+        background: linear-gradient(135deg, #e8f5e9 0%, #c8e6d9 100%);
+    }
+
+    .login-card {
+        max-width: 450px;
+        width: 100%;
+        background: white;
+        border-radius: 28px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        animation: slideUp 0.5s ease;
+    }
+
+    @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .card-header {
+        background: linear-gradient(135deg, #0a3d2e, #0c4d3a);
+        padding: 30px;
+        text-align: center;
+        color: white;
+    }
+
+    .card-header i {
+        font-size: 3rem;
+        margin-bottom: 10px;
+    }
+
+    .card-header h2 {
+        margin: 0;
+        font-size: 1.8rem;
+        font-weight: 700;
+    }
+
+    .card-header p {
+        margin: 8px 0 0;
+        opacity: 0.9;
+        font-size: 0.85rem;
+    }
+
+    .card-body {
+        padding: 35px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        display: block;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #2c3e50;
+        margin-bottom: 8px;
+    }
+
+    .form-group label i {
+        margin-right: 6px;
+        color: #0a3d2e;
+    }
+
+    .input-wrapper {
+        position: relative;
+    }
+
+    .input-wrapper i {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #94a3b8;
+        font-size: 1rem;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 12px 15px 12px 42px;
+        border: 1.5px solid #e2e8f0;
+        border-radius: 12px;
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+        font-family: 'Inter', sans-serif;
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: #0a3d2e;
+        box-shadow: 0 0 0 3px rgba(10, 61, 46, 0.1);
+    }
+
+    .btn-login {
+        width: 100%;
+        background: linear-gradient(135deg, #0a3d2e, #0c4d3a);
+        color: white;
+        border: none;
+        padding: 14px;
+        border-radius: 12px;
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 10px;
+    }
+
+    .btn-login:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(10, 61, 46, 0.3);
+    }
+
+    .btn-login:active {
+        transform: translateY(0);
+    }
+
+    .register-link {
+        text-align: center;
+        margin-top: 25px;
+        padding-top: 20px;
+        border-top: 1px solid #eef2f6;
+    }
+
+    .register-link p {
+        color: #5b6e7c;
+        font-size: 0.9rem;
+    }
+
+    .register-link a {
+        color: #0a3d2e;
+        text-decoration: none;
+        font-weight: 700;
+        transition: all 0.2s;
+    }
+
+    .register-link a:hover {
+        color: #ffd700;
+        text-decoration: underline;
+    }
+
+    .seller-badge {
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.2);
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.7rem;
+        margin-top: 10px;
+    }
+
+    /* Alert Messages */
+    .alert-message {
+        margin-bottom: 20px;
+        padding: 12px 16px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.85rem;
+    }
+
+    .alert-error {
+        background: #ffebee;
+        color: #c62828;
+        border-left: 4px solid #c62828;
+    }
+
+    .alert-success {
+        background: #e8f5e9;
+        color: #2e7d32;
+        border-left: 4px solid #2e7d32;
+    }
+
+    .alert-info {
+        background: #e3f2fd;
+        color: #1565c0;
+        border-left: 4px solid #1565c0;
+    }
+
+    /* Features Section */
+    .features {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 25px;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .feature-item {
+        flex: 1;
+        text-align: center;
+        padding: 10px;
+        background: #f8fafc;
+        border-radius: 12px;
+    }
+
+    .feature-item i {
+        font-size: 1.2rem;
+        color: #0a3d2e;
+        margin-bottom: 5px;
+        display: block;
+    }
+
+    .feature-item span {
+        font-size: 0.7rem;
+        color: #5b6e7c;
+    }
+
+    @media (max-width: 480px) {
+        .card-body {
+            padding: 25px;
+        }
+        .features {
+            flex-direction: column;
+        }
+    }
+</style>
+
+<div class="seller-login-container">
+    <div class="login-card">
+        <div class="card-header">
+            <i class="fas fa-store"></i>
+            <h2>Seller Login</h2>
+            <p>Sell your books and grow your business</p>
+            <div class="seller-badge">
+                <i class="fas fa-check-circle"></i> Verified Sellers
+            </div>
+        </div>
+
+        <div class="card-body">
+            <!-- Display Messages -->
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert-message alert-{{ message.tags }}">
+                        <i class="fas fa-{% if message.tags == 'success' %}check-circle{% elif message.tags == 'error' %}exclamation-circle{% else %}info-circle{% endif %}"></i>
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="username">
+                        <i class="fas fa-user"></i> Username
+                    </label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-user"></i>
+                        <input type="text" 
+                               name="username" 
+                               id="username" 
+                               class="form-control" 
+                               placeholder="Enter your username"
+                               required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">
+                        <i class="fas fa-lock"></i> Password
+                    </label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" 
+                               name="password" 
+                               id="password" 
+                               class="form-control" 
+                               placeholder="Enter your password"
+                               required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-login">
+                    <i class="fas fa-sign-in-alt"></i> Login as Seller
+                </button>
+
+                <div class="features">
+                    <div class="feature-item">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Track Sales</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-box"></i>
+                        <span>Manage Inventory</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-rupee-sign"></i>
+                        <span>Easy Payouts</span>
+                    </div>
+                </div>
+
+                <div class="register-link">
+                    <p>
+                        New seller? 
+                        <a href="{% url 'seller_signup' %}">
+                            <i class="fas fa-user-plus"></i> Register here
+                        </a>
+                    </p>
+                    <p style="font-size: 0.7rem; margin-top: 10px;">
+                        <a href="{% url 'login' %}" style="color: #5b6e7c;">
+                            <i class="fas fa-arrow-left"></i> Back to Customer Login
+                        </a>
+                    </p>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Add some interactive features
+    document.addEventListener('DOMContentLoaded', function() {
+        // Password visibility toggle (optional)
+        const passwordInput = document.getElementById('password');
+        if (passwordInput) {
+            const wrapper = passwordInput.closest('.input-wrapper');
+            const toggleIcon = document.createElement('i');
+            toggleIcon.className = 'fas fa-eye';
+            toggleIcon.style.cssText = 'position: absolute; right: 14px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #94a3b8;';
+            toggleIcon.addEventListener('click', function() {
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                toggleIcon.className = type === 'password' ? 'fas fa-eye' : 'fas fa-eye-slash';
+            });
+            wrapper.appendChild(toggleIcon);
+        }
+    });
+</script>
+
+{% endblock %}

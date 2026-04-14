@@ -1,0 +1,543 @@
+{% extends 'books/base.html' %}
+
+{% block content %}
+<style>
+    .dashboard-container {
+        background: linear-gradient(135deg, #f5f7fa 0%, #e8edf2 100%);
+        min-height: 100vh;
+        padding: 2rem 1.5rem;
+    }
+
+    .dashboard-wrapper {
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    /* Welcome Card */
+    .welcome-card {
+        background: linear-gradient(135deg, #0a3d2e, #0c4d3a);
+        border-radius: 24px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        color: white;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        box-shadow: 0 10px 30px rgba(10, 61, 46, 0.2);
+    }
+
+    .welcome-text h2 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+
+    .welcome-text p {
+        opacity: 0.9;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .stats-badge {
+        background: rgba(255, 255, 255, 0.2);
+        padding: 0.5rem 1rem;
+        border-radius: 40px;
+        font-size: 0.9rem;
+        font-weight: 600;
+    }
+
+    .stats-badge i {
+        margin-right: 6px;
+    }
+
+    .add-book-btn {
+        background: #ffd700;
+        color: #0a3d2e;
+        padding: 12px 24px;
+        border-radius: 48px;
+        text-decoration: none;
+        font-weight: 700;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .add-book-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(255, 215, 0, 0.3);
+        color: #0a3d2e;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .stat-card {
+        background: white;
+        border-radius: 20px;
+        padding: 1.5rem;
+        text-align: center;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .stat-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .stat-icon {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, #e8f5e9, #c8e6d9);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1rem;
+    }
+
+    .stat-icon i {
+        font-size: 1.8rem;
+        color: #0a3d2e;
+    }
+
+    .stat-value {
+        font-size: 2rem;
+        font-weight: 800;
+        color: #1e2a32;
+    }
+
+    .stat-label {
+        font-size: 0.85rem;
+        color: #5b6e7c;
+        margin-top: 0.25rem;
+    }
+
+    /* Section Header */
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .section-header h3 {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: #1e2a32;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .search-box {
+        display: flex;
+        gap: 8px;
+    }
+
+    .search-input {
+        padding: 8px 16px;
+        border: 1.5px solid #e2e8f0;
+        border-radius: 40px;
+        font-size: 0.85rem;
+        width: 250px;
+    }
+
+    .search-input:focus {
+        outline: none;
+        border-color: #0a3d2e;
+    }
+
+    /* Books Grid */
+    .books-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 1.5rem;
+    }
+
+    /* Book Card */
+    .book-card {
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        transition: all 0.3s ease;
+        position: relative;
+    }
+
+    .book-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+    }
+
+    .book-image {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        background: #f8fafc;
+    }
+
+    .book-image-placeholder {
+        width: 100%;
+        height: 200px;
+        background: linear-gradient(135deg, #e2e8f0, #f1f5f9);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #94a3b8;
+        font-size: 3rem;
+    }
+
+    .book-content {
+        padding: 1rem;
+    }
+
+    .book-title {
+        font-size: 1rem;
+        font-weight: 700;
+        color: #1e2a32;
+        margin-bottom: 0.25rem;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .book-author {
+        font-size: 0.75rem;
+        color: #5b6e7c;
+        margin-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .book-price {
+        font-size: 1.2rem;
+        font-weight: 800;
+        color: #0a3d2e;
+        margin: 0.5rem 0;
+    }
+
+    .book-category {
+        display: inline-block;
+        background: #f1f5f9;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 0.7rem;
+        color: #5b6e7c;
+        margin-bottom: 0.75rem;
+    }
+
+    .stock-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 0.7rem;
+        padding: 4px 8px;
+        border-radius: 20px;
+        margin-left: 8px;
+    }
+
+    .stock-in {
+        background: #e8f5e9;
+        color: #2e7d32;
+    }
+
+    .stock-low {
+        background: #fff3e0;
+        color: #ef6c00;
+    }
+
+    .card-actions {
+        display: flex;
+        gap: 12px;
+        margin-top: 1rem;
+        padding-top: 0.75rem;
+        border-top: 1px solid #eef2f6;
+    }
+
+    .btn-edit, .btn-delete {
+        flex: 1;
+        padding: 8px;
+        border-radius: 40px;
+        text-decoration: none;
+        font-size: 0.8rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        transition: all 0.2s;
+    }
+
+    .btn-edit {
+        background: #f8fafc;
+        color: #0a3d2e;
+        border: 1px solid #e2e8f0;
+    }
+
+    .btn-edit:hover {
+        background: #0a3d2e;
+        color: white;
+        border-color: #0a3d2e;
+    }
+
+    .btn-delete {
+        background: #fef2f2;
+        color: #e74c3c;
+        border: 1px solid #fee2e2;
+    }
+
+    .btn-delete:hover {
+        background: #e74c3c;
+        color: white;
+        border-color: #e74c3c;
+    }
+
+    /* Empty State */
+    .empty-state {
+        background: white;
+        border-radius: 24px;
+        padding: 3rem;
+        text-align: center;
+        grid-column: 1 / -1;
+    }
+
+    .empty-state i {
+        font-size: 4rem;
+        color: #cbd5e1;
+        margin-bottom: 1rem;
+    }
+
+    .empty-state h4 {
+        font-size: 1.2rem;
+        color: #1e2a32;
+        margin-bottom: 0.5rem;
+    }
+
+    .empty-state p {
+        color: #5b6e7c;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Alert Messages */
+    .alert-message {
+        padding: 1rem 1.2rem;
+        border-radius: 16px;
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        animation: slideDown 0.3s ease;
+    }
+
+    @keyframes slideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .alert-success {
+        background: #e8f5e9;
+        color: #2e7d32;
+        border-left: 4px solid #2e7d32;
+    }
+
+    .alert-error {
+        background: #ffebee;
+        color: #c62828;
+        border-left: 4px solid #c62828;
+    }
+
+    .alert-info {
+        background: #e3f2fd;
+        color: #1565c0;
+        border-left: 4px solid #1565c0;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .dashboard-container {
+            padding: 1rem;
+        }
+        .welcome-card {
+            flex-direction: column;
+            text-align: center;
+        }
+        .stats-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        .books-grid {
+            grid-template-columns: 1fr;
+        }
+        .section-header {
+            flex-direction: column;
+        }
+        .search-box {
+            width: 100%;
+        }
+        .search-input {
+            width: 100%;
+        }
+    }
+</style>
+
+<div class="dashboard-container">
+    <div class="dashboard-wrapper">
+        <!-- Welcome Card -->
+        <div class="welcome-card">
+            <div class="welcome-text">
+                <h2><i class="fas fa-store"></i> Welcome, {{ request.user.username }}!</h2>
+                <p><i class="fas fa-chart-line"></i> Manage your books and track sales from your seller dashboard</p>
+            </div>
+            <div>
+                <span class="stats-badge"><i class="fas fa-book"></i> Total Books: {{ total_books }}</span>
+            </div>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <div class="stat-value">{{ total_books }}</div>
+                <div class="stat-label">Total Books</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="stat-value">{{ total_sales|default:"0" }}</div>
+                <div class="stat-label">Total Sales</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-rupee-sign"></i>
+                </div>
+                <div class="stat-value">₹{{ total_earnings|default:"0" }}</div>
+                <div class="stat-label">Total Earnings</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-eye"></i>
+                </div>
+                <div class="stat-value">{{ total_views|default:"0" }}</div>
+                <div class="stat-label">Total Views</div>
+            </div>
+        </div>
+
+        <!-- Messages -->
+        {% if messages %}
+            {% for message in messages %}
+            <div class="alert-message alert-{{ message.tags }}">
+                <i class="fas fa-{% if message.tags == 'success' %}check-circle{% elif message.tags == 'error' %}exclamation-circle{% else %}info-circle{% endif %}"></i>
+                {{ message }}
+            </div>
+            {% endfor %}
+        {% endif %}
+
+        <!-- Books Section -->
+        <div class="section-header">
+            <h3>
+                <i class="fas fa-book-open"></i> 
+                Your Book Collection
+                <span style="font-size: 0.8rem; background: #e2e8f0; padding: 2px 8px; border-radius: 20px;">{{ books|length }} books</span>
+            </h3>
+            <div class="search-box">
+                <input type="text" id="searchBook" class="search-input" placeholder="Search your books...">
+                <a href="{% url 'sell_book' %}" class="add-book-btn" style="background: #0a3d2e; color: white;">
+                    <i class="fas fa-plus"></i> Add Book
+                </a>
+            </div>
+        </div>
+
+        <!-- Books Grid -->
+        <div class="books-grid" id="booksGrid">
+            {% for book in books %}
+            <div class="book-card" data-title="{{ book.title|lower }}" data-author="{{ book.author|lower }}">
+                {% if book.image and book.image.url %}
+                    <img src="{{ book.image.url }}" class="book-image" alt="{{ book.title }}">
+                {% else %}
+                    <div class="book-image-placeholder">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                {% endif %}
+                <div class="book-content">
+                    <h4 class="book-title">{{ book.title }}</h4>
+                    <div class="book-author">
+                        <i class="fas fa-user-pen"></i> {{ book.author }}
+                    </div>
+                    <div class="book-price">₹{{ book.price }}</div>
+                    <span class="book-category">
+                        <i class="fas fa-tag"></i> {{ book.category|default:"Uncategorized" }}
+                    </span>
+                    <span class="stock-status stock-in">
+                        <i class="fas fa-check-circle"></i> In Stock
+                    </span>
+                    <div class="card-actions">
+                        <a href="{% url 'edit_book' book.id %}" class="btn-edit">
+                            <i class="fas fa-edit"></i> Edit
+                        </a>
+                        <a href="{% url 'delete_book' book.id %}" 
+                           class="btn-delete"
+                           onclick="return confirm('Are you sure you want to delete "{{ book.title }}"? This action cannot be undone.')">
+                            <i class="fas fa-trash-alt"></i> Delete
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="empty-state">
+                <i class="fas fa-book"></i>
+                <h4>No books added yet</h4>
+                <p>Start selling by adding your first book to the store.</p>
+                <a href="{% url 'sell_book' %}" class="add-book-btn" style="background: #0a3d2e; color: white; display: inline-flex;">
+                    <i class="fas fa-plus"></i> Add Your First Book
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<script>
+    // Search functionality
+    const searchInput = document.getElementById('searchBook');
+    if (searchInput) {
+        searchInput.addEventListener('keyup', function() {
+            const searchTerm = this.value.toLowerCase();
+            const books = document.querySelectorAll('.book-card');
+            
+            books.forEach(book => {
+                const title = book.dataset.title;
+                const author = book.dataset.author;
+                
+                if (title.includes(searchTerm) || author.includes(searchTerm)) {
+                    book.style.display = 'block';
+                } else {
+                    book.style.display = 'none';
+                }
+            });
+        });
+    }
+</script>
+
+{% endblock %}
